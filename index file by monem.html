@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>রাবি ক্যাম্পাস হেল্পার</title>
+<meta name="claude:search" content="A Bengali CGPA calculator and target planner for Rajshahi University students. Enter semester GPA and credits to see CGPA and the average needed to reach a target.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f3f6f9;--ink:#14263d;--card:#fff;--line:#c5d0dc;--blue:#1d4e89;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1826;--ink:#e6edf5;--card:#172538;--line:#32465f;--blue:#8dbbf0;--on:#0e1826}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1826;--ink:#e6edf5;--card:#172538;--line:#32465f;--blue:#8dbbf0;--on:#0e1826}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Hind Siliguri",sans-serif}
+main{max-width:32rem;margin:auto;padding:1.25rem}
+h1{margin:0;color:var(--blue)}h2{margin:2rem 0 .5rem;font-size:1.2rem}
+.big{font-size:1.8rem;font-weight:700;border-bottom:4px solid var(--blue);margin:1rem 0}
+.row{display:grid;grid-template-columns:1fr 1fr auto;gap:.5rem;margin-bottom:.5rem}
+select,input,button{font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0;width:100%}
+button{width:auto;cursor:pointer}
+.add{background:var(--blue);color:var(--on);border:0}
+label{display:block;margin-bottom:.5rem}
+.hero{background:linear-gradient(135deg,#12355f,#0f6b5c);color:#fff;padding:1.25rem;border-radius:16px;border-bottom:6px solid #f2b632}
+.hero h1{color:#fff}.hero p{margin:.4rem 0 0}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b632,#0f9d76);transition:width .6s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+h2{color:#fff;padding:.4rem .8rem;border-radius:8px;background:#1d4ed8}
+h2:nth-of-type(2){background:#0f766e}h2:nth-of-type(3){background:#7e22ce}h2:nth-of-type(4){background:#0f766e}
+main+main h2{background:#b45309}
+table th{background:#5b21b6;color:#fff}th,td{padding:.25rem .5rem}
+tr:nth-child(n+2){background:rgba(16,185,129,.18)}
+tr:nth-child(n+5){background:rgba(59,130,246,.18)}
+tr:nth-child(n+8){background:rgba(245,158,11,.22)}
+tr:last-child{background:rgba(239,68,68,.25)}
+.big{width:9rem;margin:.75rem auto;padding:.15rem;text-align:center;color:#fff;border:0;border-radius:16px;background:linear-gradient(135deg,#1d4ed8,#7e22ce)}
+.add{background:linear-gradient(90deg,#7e22ce,#0f766e);color:#fff;font-weight:600}
+.bar i{background:linear-gradient(90deg,#f59e0b,#10b981,#8b5cf6)}
+input,select{border:2px solid #8b5cf6}
+summary{cursor:pointer;background:#1d4ed8;color:#fff;font-weight:700;font-size:1.2rem;padding:.6rem .8rem;border-radius:8px}
+.adm{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.adm li{background:var(--card);border:1px solid var(--line);border-left:5px solid #0f766e;border-radius:8px;padding:.6rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>রাবি ক্যাম্পাস হেল্পার</h1>
+<p><strong>Monem Nowshad</strong><br>Mathematics, 25-26</p>
+<p>ছাত্রদের বানানো সহায়ক সাইট, বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।</p>
+</header>
+<h2>গ্রেডিং সিস্টেম</h2>
+<p>আপনার নম্বর কোন ঘরে পড়ে দেখুন, পাশে গ্রেড আর পয়েন্ট পাবেন।</p>
+<table style="width:100%;border-collapse:collapse;text-align:left"><tr><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th><th>পয়েন্ট</th></tr><tr style="border-top:1px solid var(--line)"><td>৮০% বা বেশি</td><td>A+</td><td>4.00</td></tr><tr style="border-top:1px solid var(--line)"><td>৭৫% – ৮০% এর কম</td><td>A</td><td>3.75</td></tr><tr style="border-top:1px solid var(--line)"><td>৭০% – ৭৫% এর কম</td><td>A-</td><td>3.50</td></tr><tr style="border-top:1px solid var(--line)"><td>৬৫% – ৭০% এর কম</td><td>B+</td><td>3.25</td></tr><tr style="border-top:1px solid var(--line)"><td>৬০% – ৬৫% এর কম</td><td>B</td><td>3.00</td></tr><tr style="border-top:1px solid var(--line)"><td>৫৫% – ৬০% এর কম</td><td>B-</td><td>2.75</td></tr><tr style="border-top:1px solid var(--line)"><td>৫০% – ৫৫% এর কম</td><td>C+</td><td>2.50</td></tr><tr style="border-top:1px solid var(--line)"><td>৪৫% – ৫০% এর কম</td><td>C</td><td>2.25</td></tr><tr style="border-top:1px solid var(--line)"><td>৪০% – ৪৫% এর কম</td><td>D</td><td>2.00</td></tr><tr style="border-top:1px solid var(--line)"><td>৪০% এর কম</td><td>F (ফেল)</td><td>0.00</td></tr></table>
+<h2>সেমিস্টারের GPA</h2>
+<p>BSc OBE কারিকুলাম, সেশন ২০২৫-২০২৬ অনুযায়ী। F-কে ০ ধরে হিসাব।</p>
+<label>সেমিস্টার<select id="sem"><option value="0">১ম সেমিস্টার</option><option value="1">২য় সেমিস্টার</option><option value="2">৩য় সেমিস্টার</option><option value="3">৪র্থ সেমিস্টার</option><option value="4">৫ম সেমিস্টার</option><option value="5">৬ষ্ঠ সেমিস্টার</option><option value="6">৭ম সেমিস্টার</option><option value="7">৮ম সেমিস্টার</option></select></label>
+<div id="courses"></div>
+<button class="add" id="addc">কোর্স যোগ করুন</button>
+<p id="yg" aria-live="polite"></p>
+<h2>CGPA ক্যালকুলেটর</h2>
+<div class="big" id="out" aria-live="polite">0.00</div>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<p id="cheer"></p>
+<div id="info">সেমিস্টার বা বর্ষের GPA ও ক্রেডিট দিন।</div>
+<div id="rows"></div>
+<button class="add" id="add">আরেকটি যোগ করুন</button>
+<h2>টার্গেট প্ল্যানার</h2>
+<label>যে CGPA চান<input id="goal" type="number" step="0.01" min="0" max="4"></label>
+<label>বাকি ক্রেডিট<input id="left" type="number" min="0"></label>
+<p id="need" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function add(g='',c=''){
+ const d=document.createElement('div');d.className='row';
+ d.innerHTML='<input class="g" type="number" step="0.01" min="0" max="4" placeholder="GPA" aria-label="GPA"><input class="c" type="number" min="0" placeholder="ক্রেডিট" aria-label="ক্রেডিট"><button aria-label="মুছুন">✕</button>';
+ d.children[0].value=g;d.children[1].value=c;
+ d.children[2].onclick=()=>{d.remove();calc()};
+ $('rows').append(d);
+}
+function calc(){
+ let p=0,c=0,bad=false,data=[];
+ document.querySelectorAll('#rows .row').forEach(r=>{
+  const g=r.children[0].value,k=r.children[1].value;data.push([g,k]);
+  if(g===''||k==='')return;
+  if(+g<0||+g>4||+k<=0){bad=true;return}
+  p+=g*k;c+=+k;
+ });
+ const cg=c?p/c:0;
+ $('out').textContent=cg.toFixed(2);
+ $('fill').style.width=Math.min(100,cg*25)+'%';
+ $('cheer').textContent=!c?'':cg>=3.75?'🌟 অসাধারণ! এভাবেই চালিয়ে যান।':cg>=3.25?'🎯 দারুণ করছেন!':cg>=2.5?'💪 ভালো, আরেকটু চেষ্টায় আরও উপরে।':'🌱 হাল ছাড়বেন না, পরের সেমিস্টারে ঘুরে দাঁড়ান।';
+ $('info').textContent=bad?'GPA ০ থেকে ৪ আর ক্রেডিট ০-এর বেশি দিন।':c?'মোট ক্রেডিট: '+c:'সেমিস্টার বা বর্ষের GPA ও ক্রেডিট দিন।';
+ const t=$('goal').value,l=+$('left').value;let m='';
+ if(t!==''&&l>0&&c){
+  const n=(t*(c+l)-p)/l;
+  m=+t>4||+t<0?'টার্গেট ০ থেকে ৪-এর মধ্যে দিন।':n>4?'বাকি ক্রেডিটে এই টার্গেট সম্ভব নয়।':n<=0?'হিসাবে টার্গেট আগেই নিশ্চিত, তবে পাস করতে হবে।':'বাকি ক্রেডিটে গড়ে '+(Math.ceil(n*100-1e-9)/100).toFixed(2)+' GPA লাগবে।';
+ }
+ $('need').textContent=m;
+ try{localStorage.setItem('ru',JSON.stringify(data))}catch(e){}
+}
+let s=[];try{s=JSON.parse(localStorage.getItem('ru'))||[]}catch(e){}
+(s.length?s:[['',''],['','']]).forEach(r=>add(r[0],r[1]));
+$('add').onclick=()=>add();
+const G=[['A+ (80+)',4],['A (75-79)',3.75],['A- (70-74)',3.5],['B+ (65-69)',3.25],['B (60-64)',3],['B- (55-59)',2.75],['C+ (50-54)',2.5],['C (45-49)',2.25],['D (40-44)',2],['F (<40)',0]];
+function course(){
+ const d=document.createElement('div');d.className='row course';
+ d.innerHTML='<input type="number" min="0" step="0.5" placeholder="ক্রেডিট" aria-label="কোর্সের ক্রেডিট"><select aria-label="গ্রেড"><option value="">গ্রেড</option>'+G.map(g=>'<option value="'+g[1]+'">'+g[0].replace(' ',' = '+g[1].toFixed(2)+' ')+'</option>').join('')+'</select><button aria-label="মুছুন">✕</button>';
+ d.children[2].onclick=()=>{d.remove();ygpa()};
+ $('courses').append(d);
+}
+let cur=0,S={};
+try{S=JSON.parse(localStorage.getItem('rusem'))||{}}catch(e){}
+function sum(a){
+ let p=0,c=0,f=0;
+ (a||[]).forEach(([k,g])=>{if(+k<=0||g==='')return;c+=+k;p+=k*g;if(+g===0)f+=+k});
+ return {p,c,f};
+}
+function ygpa(){
+ S[cur]=[...document.querySelectorAll('.course')].map(r=>[r.children[0].value,r.children[1].value]);
+ try{localStorage.setItem('rusem',JSON.stringify(S))}catch(e){}
+ const x=sum(S[cur]),y=Math.floor(cur/2),a=sum(S[2*y]),b=sum(S[2*y+1]);
+ let m=x.c?'এই সেমিস্টারের GPA: '+(x.p/x.c).toFixed(2):'এই সেমিস্টারের সব কোর্স দিন।';
+ if(a.c&&b.c){
+  const g=(a.p+b.p)/(a.c+b.c),min=[2,2.25,2.5,2.5][y];
+  m+=' | বর্ষের YGPA: '+g.toFixed(2)+(g>=min?' (ন্যূনতম '+min.toFixed(2)+' পূরণ হয়েছে)':' (ন্যূনতম '+min.toFixed(2)+' পূরণ হয়নি)');
+  if(a.f+b.f>9)m+=' F-এর ক্রেডিট ৯-এর বেশি, রিঅ্যাডমিশনের নিয়ম দেখুন।';
+ }
+ if(x.f>9&&cur===0)m+=' ১ম সেমিস্টারে ৯ ক্রেডিটের বেশি F, রিঅ্যাডমিশনের নিয়ম দেখুন।';
+ $('yg').textContent=m;
+}
+function load(){
+ $('courses').textContent='';
+ (S[cur]||[['',''],['',''],['',''],['','']]).forEach(([k,g])=>{course();const d=$('courses').lastChild;d.children[0].value=k;d.children[1].value=g});
+ ygpa();
+}
+$('addc').onclick=course;
+$('sem').onchange=()=>{cur=+$('sem').value;load()};
+document.addEventListener('input',e=>{if(e.target.id!=='sem')ygpa()});
+load();
+document.addEventListener('input',calc);calc();
+</script>
+<main>
+<h2>ক্লাস নোট, লেকচার নোট ও বিগত সালের প্রশ্ন (অনুমোদিত ছাত্রদের জন্য)</h2>
+<p id="msg" aria-live="polite">লগইন সেটআপ এখনো বাকি।</p>
+<button class="add" id="in" hidden>Google দিয়ে লগইন</button>
+<div id="idbox" hidden><label>স্টুডেন্ট আইডি<input id="sid" maxlength="20"></label><button class="add" id="send">জমা দিন</button></div>
+<ul id="bank"></ul>
+<button id="bye" hidden>লগআউট</button>
+</main>
+<main lang="en">
+<details>
+<summary>Admission Question Bank (PDF)</summary>
+<ul class="adm">
+<li><strong>RU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>DU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>CU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>KU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>JU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>JnU</strong> Admission Question Bank<br><small>Coming soon</small></li>
+<li><strong>GST</strong> Admission Question Bank<br><small>Coming soon</small></li>
+</ul>
+</details>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Firebase console থেকে পাওয়া config এখানে বসান
+const firebaseConfig={apiKey:"",authDomain:"",projectId:"",appId:""};
+if(firebaseConfig.apiKey&&window.firebase){
+ firebase.initializeApp(firebaseConfig);
+ const auth=firebase.auth(),db=firebase.firestore();
+ const say=t=>$('msg').textContent=t;
+ const fail=()=>say('সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+ async function show(u){
+  $('in').hidden=!!u;$('bye').hidden=!u;$('idbox').hidden=true;$('bank').textContent='';
+  if(!u)return say('নোট ও প্রশ্ন দেখতে লগইন করুন।');
+  const s=await db.collection('students').doc(u.uid).get();
+  if(!s.exists){$('idbox').hidden=false;return say('স্টুডেন্ট আইডি জমা দিন।')}
+  if(s.data().approved!==true)return say('আপনার আইডি যাচাইয়ের অপেক্ষায় আছে।');
+  const q=await db.collection('bank').get();
+  say(q.empty?'এখনো কিছু যোগ হয়নি।':'');
+  q.forEach(d=>{
+   const x=d.data();if(!String(x.url).startsWith('https://'))return;
+   const li=document.createElement('li'),a=document.createElement('a');
+   a.href=x.url;a.textContent=x.title;a.target='_blank';a.rel='noopener';
+   li.append(a);$('bank').append(li);
+  });
+ }
+ $('in').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
+ $('bye').onclick=()=>auth.signOut();
+ $('send').onclick=()=>{
+  const u=auth.currentUser,id=$('sid').value.trim();
+  if(!id)return say('আইডি লিখুন।');
+  db.collection('students').doc(u.uid).set({studentId:id,email:u.email,approved:false}).then(()=>show(u)).catch(fail);
+ };
+ auth.onAuthStateChanged(u=>show(u).catch(fail));
+}
+</script>
+</body>
+</html>
